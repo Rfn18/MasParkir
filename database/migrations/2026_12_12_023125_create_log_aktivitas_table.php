@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('log_aktivitas', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
+            $table->foreignId('transaksi_id')->nullable()->constrained('transaksis')->restrictOnDelete();
+            $table->string('aktivitas');
             $table->timestamps();
         });
     }

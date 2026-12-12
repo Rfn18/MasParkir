@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('scan_plats', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('transaksi_id')->constrained('transaksis')->restrictOnDelete();
+            $table->enum('status', ['masuk', 'keluar'])->default('masuk');
+            $table->string('foto_path');
+            $table->string('plat_terbaca', 15)->nullable();
+            $table->decimal('confidence', 5, 2)->nullable();
+            $table->boolean('dikoreksi_manual')->default(false);
             $table->timestamps();
         });
     }
